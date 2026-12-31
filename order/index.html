@@ -394,5 +394,21 @@
     fetch(FORM_URL, { method: "POST", mode: "no-cors", body: fd }).then(function(){ clearTimeout(timer); ok(); }, function(){ clearTimeout(timer); fail(); });
   });
 </script>
+<script>
+  // عداد زيارات بس: اسم الصفحة ومن وين جا الزائر، بدون أي بيانات شخصية. ?me=1 يوقف عد جهاز صاحب الموقع
+  (function(){
+    try{
+      var q = new URLSearchParams(location.search), k = "visit-order";
+      if(q.get("me")) localStorage.setItem("me", "1");
+      if(localStorage.getItem("me") || sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, "1");
+      var u = navigator.userAgent + " " + document.referrer;
+      var from = /instagram/i.test(u) ? "انستقرام" : /tiktok|musical_ly|bytedance/i.test(u) ? "تيك توك" : /youtu/i.test(u) ? "يوتيوب" : "غيره";
+      var d = new FormData();
+      d.append("entry.134448109", "الطلب | " + from + " | " + (q.get("src") || "بدون").slice(0, 30));
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSfodfJmYC-KXsYyffy7t08GxX7DkT_AH5nfFXPYpytLuIfvnQ/formResponse", {method:"POST", mode:"no-cors", body:d, keepalive:true}).catch(function(){});
+    }catch(e){}
+  })();
+</script>
 </body>
 </html>
